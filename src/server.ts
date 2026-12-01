@@ -1,13 +1,8 @@
-import express from "express";
-import cors from "cors";
+import app from "./app";
+import { env } from "./config/env";
 
-const app = express();
-const port = 8000
+const PORT = env.PORT;
 
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
-
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
